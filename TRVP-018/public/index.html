@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наставники | Конкурс проектов</title>
+    <link rel="stylesheet" href="/index.css">
+    <script defer src="/index.js"></script>
+</head>
+<body data-page="mentors">
+    <main>
+        <nav class="navigation" aria-label="Разделы сайта">
+            <a href="/mentors" aria-current="page">Наставники</a>
+            <a href="/teams">Команды</a>
+        </nav>
+        <h1>Наставники</h1>
+        <p class="summary">
+            Наставников: <span id="mentor-count">—</span>;
+            команд: <span id="team-count">—</span>;
+            свободных мест: <span id="free-count">—</span>.
+            Лимит на наставника: <span id="max-teams">—</span>.
+        </p>
+        <div id="notice" role="status" aria-live="polite" hidden></div>
+
+        <section aria-label="Список наставников">
+            <div class="toolbar">
+                <label for="search">Поиск: <input id="search" type="search" placeholder="ФИО, проект, участник"></label>
+                <label for="specialization-filter">Специализация:
+                    <select id="specialization-filter"><option value="">Все специализации</option></select>
+                </label>
+                <button type="button" class="button" id="add-mentor" disabled>Добавить наставника</button>
+            </div>
+            <div class="table-wrap">
+                <table class="mentor-table">
+                    <thead>
+                        <tr><th>ФИО</th><th>Специализация</th><th>Команды</th><th>Действия</th></tr>
+                    </thead>
+                    <tbody id="mentor-list">
+                        <tr><td colspan="4">Загрузка данных…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="result-count">Показано: <span id="visible-count">—</span></p>
+        </section>
+
+    </main>
+    <dialog id="dialog">
+        <form id="dialog-form">
+            <div class="dialog-heading"><h2 id="dialog-title"></h2><button class="close" type="button" id="close-dialog" aria-label="Закрыть">×</button></div>
+            <div id="dialog-fields" class="dialog-fields"></div>
+            <p id="dialog-error" role="alert" hidden></p>
+            <div class="dialog-actions"><button class="button secondary" type="button" id="cancel-dialog">Отмена</button><button class="button primary" id="submit-dialog" type="submit">Сохранить</button></div>
+        </form>
+    </dialog>
+</body>
+</html>
